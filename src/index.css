@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap");
+
+:root {
+  --px-bg: #f6e7f5;
+  --px-bg-soft: #fbeff8;
+  --px-surface: #fff7fc;
+  --px-surface-2: #fce8f4;
+  --px-border: #efacd1;
+  --px-border-strong: #de7cab;
+  --px-text: #7c3252;
+  --px-text-soft: #a05579;
+  --px-accent: #e0709a;
+  --px-accent-strong: #c5517d;
+  --px-shadow: #ebb2d1;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: "VT323", monospace;
+  font-size: 22px;
+  color: var(--px-text);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.42) 0 8%, transparent 9%),
+    radial-gradient(circle at 80% 24%, rgba(255, 214, 236, 0.5) 0 12%, transparent 13%),
+    linear-gradient(180deg, #f8e9f6 0%, #f2ddf0 54%, #f0daec 100%);
+  image-rendering: pixelated;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faecf7;
+  border: 2px solid var(--px-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ef9bc4 0%, #df789f 100%);
+  border: 2px solid #d46893;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e889b5 0%, #cd5d86 100%);
+}
+
+/* Input / textarea / select base */
+input, textarea, select {
+  font-family: "VT323", monospace;
+  color: var(--px-text);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: saturate(60%) hue-rotate(295deg);
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+* {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: 0.12s;
+  transition-timing-function: ease;
+}
+
+.pixel-shell {
+  position: relative;
+  background: linear-gradient(180deg, #fdf4fa 0%, #f8e5f2 100%);
+}
+
+.pixel-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.17) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.17) 1px, transparent 1px);
+  background-size: 22px 22px;
+  opacity: 0.4;
+}
+
+.pixel-main-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(252, 231, 245, 0.75) 100%);
+}
+
+.pixel-icon-btn {
+  background: var(--px-surface-2);
+  border: 3px solid var(--px-border);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 15px;
+  box-shadow: 2px 2px 0 #ebafce;
+}
+
+.pixel-icon-btn:hover {
+  transform: translate(-1px, -1px);
+  background: #ffeefd;
+  box-shadow: 3px 3px 0 #dd7eaa;
+}
